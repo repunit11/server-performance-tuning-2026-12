@@ -8,14 +8,11 @@ import (
 	"math"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strconv"
 	"strings"
 
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/external-api/pkg/entity"
 )
-
-var seasonNumRe = regexp.MustCompile(`_s(\d+)$`)
 
 func columnIndex(header []string, name string) (int, error) {
 	for i, h := range header {
@@ -89,8 +86,11 @@ func LoadCSV(dir string) ([]entity.Series, error) {
 		}
 		s.EpisodeCount++
 		season := math.MaxInt32
-		if m := seasonNumRe.FindStringSubmatch(v[1]); m != nil {
-			season, _ = strconv.Atoi(m[1])
+		if marker := strings.LastIndex(v[1], "_s"); marker >= 0 {
+			digits := v[1][marker+2:]
+			if digits != "" && strings.Trim(digits, "0123456789") == "" {
+				season, _ = strconv.Atoi(digits)
+			}
 		}
 		ord, _ := strconv.Atoi(v[3])
 		if f, ok := firsts[v[2]]; !ok || season < f.season || (season == f.season && ord < f.order) {
