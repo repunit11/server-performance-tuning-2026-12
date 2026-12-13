@@ -2,7 +2,7 @@
 
 FROM golang:1.27-alpine AS build
 WORKDIR /app
-COPY go.mod ./
+COPY go.mod go.sum ./
 COPY main.go ./
 COPY pkg ./pkg
 RUN CGO_ENABLED=0 go build -o /external-api

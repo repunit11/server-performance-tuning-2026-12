@@ -5,13 +5,14 @@ package external
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"net/url"
 	"strings"
 	"time"
+
+	json "github.com/goccy/go-json"
 
 	"github.com/aws/aws-xray-sdk-go/xray"
 )

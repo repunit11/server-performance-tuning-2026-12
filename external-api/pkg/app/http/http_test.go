@@ -2,13 +2,14 @@ package http
 
 import (
 	"context"
-	"encoding/json"
 	"math/rand/v2"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 	"time"
+
+	json "github.com/goccy/go-json"
 
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/external-api/pkg/config"
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/external-api/pkg/db"

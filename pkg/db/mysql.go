@@ -3,9 +3,10 @@ package db
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"net/url"
+
+	json "github.com/goccy/go-json"
 
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/pkg/db/config"
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/pkg/errcode"

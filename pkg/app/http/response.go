@@ -1,9 +1,10 @@
 package http
 
 import (
-	"encoding/json"
-	"go.uber.org/zap"
 	"net/http"
+
+	json "github.com/goccy/go-json"
+	"go.uber.org/zap"
 
 	"github.com/CyberAgentHack/server-performance-tuning-2026-12/pkg/errcode"
 )

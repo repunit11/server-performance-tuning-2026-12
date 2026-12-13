@@ -1,8 +1,9 @@
 package http
 
 import (
-	"encoding/json"
 	"net/http"
+
+	json "github.com/goccy/go-json"
 )
 
 func writeJSON(w http.ResponseWriter, status int, v any) {

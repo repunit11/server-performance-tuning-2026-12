@@ -1,10 +1,11 @@
 package http
 
 import (
-	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+
+	json "github.com/goccy/go-json"
 
 	"github.com/stretchr/testify/require"
 	"go.uber.org/mock/gomock"
