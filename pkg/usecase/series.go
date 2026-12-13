@@ -54,6 +54,6 @@ func (u *UsecaseImpl) ListSeries(ctx context.Context, req *ListSeriesRequest) (*
 		Series: series,
 		Genres: genres,
 	}
-	u.valkey.Set(ctx, key, resp, time.Second*10)
+	u.valkey.Set(ctx, key, resp, time.Second*100)
 	return resp, nil
 }
